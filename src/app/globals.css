@@ -1,1 +1,137 @@
 @import "tailwindcss";
+
+/* ========== Dark mode: class-based ========== */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ========== CSS Custom Properties (light / dark) ========== */
+:root {
+  /* Brand */
+  --brand-purple-dark: #3A0080;
+  --brand-purple-mid: #5C00B8;
+  --brand-magenta: #CC00CC;
+  --brand-pink-light: #F5E6F5;
+  --brand-pink-muted: #EDD5ED;
+
+  /* Text */
+  --text-primary: #1A001A;
+  --text-secondary: #7A5C7A;
+  --text-muted: #C4A8C4;
+  --text-on-brand: #FFFFFF;
+
+  /* Surfaces */
+  --color-background: #3A0080;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F5E6F5;
+  --color-border: #EDD5ED;
+
+  /* Feedback */
+  --feedback-error: #CC0033;
+  --feedback-success: #00994D;
+  --feedback-warning: #CC8800;
+
+  /* Transitions */
+  --duration-fast: 100ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 500ms;
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dark {
+  --brand-purple-dark: #1A0040;
+  --brand-purple-mid: #3A0080;
+  --brand-magenta: #E033E0;
+  --brand-pink-light: #2A1040;
+  --brand-pink-muted: #3A1A4A;
+
+  --text-primary: #F0E6F0;
+  --text-secondary: #B89CB8;
+  --text-muted: #6A4A6A;
+  --text-on-brand: #FFFFFF;
+
+  --color-background: #0F0020;
+  --color-surface: #1E0E30;
+  --color-surface-alt: #2A1040;
+  --color-border: #3A1A4A;
+
+  --feedback-error: #FF3366;
+  --feedback-success: #33CC77;
+  --feedback-warning: #FFB030;
+}
+
+/* ========== Tailwind v4 Theme Tokens ========== */
+@theme {
+  /* Fonts */
+  --font-headline: "Antonio", sans-serif;
+  --font-body: "Fira Mono", monospace;
+
+  /* Colors — brand */
+  --color-brand-purple-dark: var(--brand-purple-dark);
+  --color-brand-purple-mid: var(--brand-purple-mid);
+  --color-brand-magenta: var(--brand-magenta);
+  --color-brand-pink-light: var(--brand-pink-light);
+  --color-brand-pink-muted: var(--brand-pink-muted);
+
+  /* Colors — text */
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-on-brand: var(--text-on-brand);
+
+  /* Colors — surfaces */
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-surface-alt: var(--color-surface-alt);
+  --color-border: var(--color-border);
+
+  /* Colors — feedback */
+  --color-feedback-error: var(--feedback-error);
+  --color-feedback-success: var(--feedback-success);
+  --color-feedback-warning: var(--feedback-warning);
+
+  /* Font sizes */
+  --font-size-display: 52px;
+  --font-size-h1: 36px;
+  --font-size-h2: 24px;
+  --font-size-h3: 18px;
+  --font-size-body: 16px;
+  --font-size-ui: 12px;
+  --font-size-caption: 10px;
+  --font-size-ui-strong: 12px;
+  --font-size-card-title: 28px;
+  --font-size-calendar-month: 14px;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Transition durations */
+  --duration-fast: 100ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 500ms;
+
+  /* Transition easings */
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ========== Base Styles ========== */
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--text-primary);
+  line-height: 1.7;
+}
+
+/* ========== Reduced Motion ========== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,14 @@
+.input {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.input:focus {
+  border-color: var(--color-border);
+  box-shadow: 0 0 0 1px var(--brand-magenta);
+}
+
+.input::placeholder {
+  color: var(--text-secondary);
+}
